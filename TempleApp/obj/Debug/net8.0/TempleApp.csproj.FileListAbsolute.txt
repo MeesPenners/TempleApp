@@ -1,0 +1,14 @@
+/Users/mees/RiderProjects/meso-project-2025-2026-yanalupker_meespenners/TempleApp/bin/Debug/net8.0/TempleApp
+/Users/mees/RiderProjects/meso-project-2025-2026-yanalupker_meespenners/TempleApp/bin/Debug/net8.0/TempleApp.deps.json
+/Users/mees/RiderProjects/meso-project-2025-2026-yanalupker_meespenners/TempleApp/bin/Debug/net8.0/TempleApp.runtimeconfig.json
+/Users/mees/RiderProjects/meso-project-2025-2026-yanalupker_meespenners/TempleApp/bin/Debug/net8.0/TempleApp.dll
+/Users/mees/RiderProjects/meso-project-2025-2026-yanalupker_meespenners/TempleApp/bin/Debug/net8.0/TempleApp.pdb
+/Users/mees/RiderProjects/meso-project-2025-2026-yanalupker_meespenners/TempleApp/obj/Debug/net8.0/TempleApp.GeneratedMSBuildEditorConfig.editorconfig
+/Users/mees/RiderProjects/meso-project-2025-2026-yanalupker_meespenners/TempleApp/obj/Debug/net8.0/TempleApp.AssemblyInfoInputs.cache
+/Users/mees/RiderProjects/meso-project-2025-2026-yanalupker_meespenners/TempleApp/obj/Debug/net8.0/TempleApp.AssemblyInfo.cs
+/Users/mees/RiderProjects/meso-project-2025-2026-yanalupker_meespenners/TempleApp/obj/Debug/net8.0/TempleApp.csproj.CoreCompileInputs.cache
+/Users/mees/RiderProjects/meso-project-2025-2026-yanalupker_meespenners/TempleApp/obj/Debug/net8.0/TempleApp.dll
+/Users/mees/RiderProjects/meso-project-2025-2026-yanalupker_meespenners/TempleApp/obj/Debug/net8.0/refint/TempleApp.dll
+/Users/mees/RiderProjects/meso-project-2025-2026-yanalupker_meespenners/TempleApp/obj/Debug/net8.0/TempleApp.pdb
+/Users/mees/RiderProjects/meso-project-2025-2026-yanalupker_meespenners/TempleApp/obj/Debug/net8.0/TempleApp.genruntimeconfig.cache
+/Users/mees/RiderProjects/meso-project-2025-2026-yanalupker_meespenners/TempleApp/obj/Debug/net8.0/ref/TempleApp.dll
