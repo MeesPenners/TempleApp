@@ -8,19 +8,19 @@
     "net8.0": []
   },
   "packageFolders": {
-    "/Users/mees/.nuget/packages/": {}
+    "/Users/yanalup/.nuget/packages/": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "/Users/mees/RiderProjects/meso-project-2025-2026-yanalupker_meespenners/TempleApp/TempleApp.csproj",
+      "projectUniqueName": "/Users/yanalup/RiderProjects/meso-project-2025-2026-yanalupker_meespenners/TempleApp/TempleApp.csproj",
       "projectName": "TempleApp",
-      "projectPath": "/Users/mees/RiderProjects/meso-project-2025-2026-yanalupker_meespenners/TempleApp/TempleApp.csproj",
-      "packagesPath": "/Users/mees/.nuget/packages/",
-      "outputPath": "/Users/mees/RiderProjects/meso-project-2025-2026-yanalupker_meespenners/TempleApp/obj/",
+      "projectPath": "/Users/yanalup/RiderProjects/meso-project-2025-2026-yanalupker_meespenners/TempleApp/TempleApp.csproj",
+      "packagesPath": "/Users/yanalup/.nuget/packages/",
+      "outputPath": "/Users/yanalup/RiderProjects/meso-project-2025-2026-yanalupker_meespenners/TempleApp/obj/",
       "projectStyle": "PackageReference",
       "configFilePaths": [
-        "/Users/mees/.nuget/NuGet/NuGet.Config"
+        "/Users/yanalup/.nuget/NuGet/NuGet.Config"
       ],
       "originalTargetFrameworks": [
         "net8.0"
@@ -64,7 +64,7 @@
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "/Users/mees/.dotnet/sdk/8.0.422/PortableRuntimeIdentifierGraph.json"
+        "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/8.0.413/PortableRuntimeIdentifierGraph.json"
       }
     }
   }
