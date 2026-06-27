@@ -1,5 +1,6 @@
 using TempleApp.LevelLoading.Data;
 using TempleApp.LevelLoading.Model;
+using TempleApp.Shared.Model;
 
 namespace TempleApp.LevelLoading.Process;
 

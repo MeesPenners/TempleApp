@@ -1,3 +1,4 @@
+using TempleApp.Shared.Model;
 namespace TempleApp.LevelLoading.Model;
 
 public sealed class TempleBuilder : ITempleBuilder
