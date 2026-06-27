@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("TempleApp")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+2c037553eae525b2ffb9c7a5e6e6509b03787be2")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e754452efeef6ce796b3423e7e4663c7beb4f746")]
 [assembly: System.Reflection.AssemblyProductAttribute("TempleApp")]
 [assembly: System.Reflection.AssemblyTitleAttribute("TempleApp")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
