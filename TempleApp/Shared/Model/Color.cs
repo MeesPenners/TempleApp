@@ -1,4 +1,4 @@
-﻿namespace TempleApp.Shared.Model;
+namespace TempleApp.Shared.Model;
 
 public enum Color
 {
