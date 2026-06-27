@@ -5,15 +5,15 @@ namespace TempleApp.LevelLoading.Process;
 
 public sealed class LevelService(IReader reader, IParserStrategy parser)
 {
-    public IReader Reader { get; } = reader;
-    public IParserStrategy Parser { get; } = parser;
+    private IReader Reader { get; } = reader;
+    private IParserStrategy Parser { get; } = parser;
 
     public Level LoadLevel(string path)
     {
         var input = Reader.Read(path);
         var data = Parser.Parse(input);
 
-        // PrintDtos(data); // used for debugging
+        PrintDtos(data); // used for debugging
 
         var builder = new TempleBuilder();
         var director = new TempleDirector();
@@ -68,7 +68,7 @@ public sealed class LevelService(IReader reader, IParserStrategy parser)
             return "null";
         }
 
-        return $"PlayerDto(StartRoomId={player.StartRoomId}, Position={(player.Position)}, Lives={player.Lives})";
+        return $"PlayerDto(StartRoomId={player.StartRoomId}, Position=X:{player.StartX}Y:{player.StartY}, Lives={player.Lives})";
     }
 
     private static string FormatDoor(Doors.Data.DoorDto door)
