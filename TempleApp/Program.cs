@@ -1,4 +1,4 @@
-﻿namespace TempleApp;
+namespace TempleApp;
 
 public static class Program
 {

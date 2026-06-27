@@ -36,7 +36,7 @@ public class GameLoop
 
             if (update.ShouldRender)
             {
-                _renderService.NotifyAll(update)
+                _renderService.NotifyAll(update);
             }
 
             if (_gameState.IsWon())
