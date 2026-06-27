@@ -1,3 +1,8 @@
+using TempleApp.Items.Model;
+using TempleApp.Items.Model.Items;
+using TempleApp.Items.Presentation;
+using TempleApp.Shared.Model;
+
 namespace TempleApp;
 
 public class TempleProgram
