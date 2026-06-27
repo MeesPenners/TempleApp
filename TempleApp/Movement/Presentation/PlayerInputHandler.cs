@@ -3,11 +3,6 @@ namespace TempleApp.Movement.Presentation;
 
 public class PlayerInputHandler
 {
-    public PlayerInputHandler()
-    {
-        
-    }
-    
     public Direction ReadDirection()
     {
         ConsoleKeyInfo keyInfo = Console.ReadKey(true);
