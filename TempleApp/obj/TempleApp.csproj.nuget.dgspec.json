@@ -1,20 +1,20 @@
 {
   "format": 1,
   "restore": {
-    "/Users/mees/RiderProjects/meso-project-2025-2026-yanalupker_meespenners/TempleApp/TempleApp.csproj": {}
+    "C:\\Users\\Mees\\RiderProjects\\meso-project-2025-2026-yanalupker_meespenners\\TempleApp\\TempleApp.csproj": {}
   },
   "projects": {
-    "/Users/mees/RiderProjects/meso-project-2025-2026-yanalupker_meespenners/TempleApp/TempleApp.csproj": {
+    "C:\\Users\\Mees\\RiderProjects\\meso-project-2025-2026-yanalupker_meespenners\\TempleApp\\TempleApp.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "/Users/mees/RiderProjects/meso-project-2025-2026-yanalupker_meespenners/TempleApp/TempleApp.csproj",
+        "projectUniqueName": "C:\\Users\\Mees\\RiderProjects\\meso-project-2025-2026-yanalupker_meespenners\\TempleApp\\TempleApp.csproj",
         "projectName": "TempleApp",
-        "projectPath": "/Users/mees/RiderProjects/meso-project-2025-2026-yanalupker_meespenners/TempleApp/TempleApp.csproj",
-        "packagesPath": "/Users/mees/.nuget/packages/",
-        "outputPath": "/Users/mees/RiderProjects/meso-project-2025-2026-yanalupker_meespenners/TempleApp/obj/",
+        "projectPath": "C:\\Users\\Mees\\RiderProjects\\meso-project-2025-2026-yanalupker_meespenners\\TempleApp\\TempleApp.csproj",
+        "packagesPath": "C:\\Users\\Mees\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\Mees\\RiderProjects\\meso-project-2025-2026-yanalupker_meespenners\\TempleApp\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "/Users/mees/.nuget/NuGet/NuGet.Config"
+          "C:\\Users\\Mees\\AppData\\Roaming\\NuGet\\NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net8.0"
@@ -58,7 +58,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "/Users/mees/.dotnet/sdk/8.0.422/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.421/PortableRuntimeIdentifierGraph.json"
         }
       }
     }
