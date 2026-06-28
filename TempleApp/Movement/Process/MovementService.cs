@@ -35,9 +35,13 @@ public class MovementService
         {
             item.Interact(player, currentRoom);
             
+            string message = item.IsCollectable
+                ? $"You picked up {item.Name}."
+                : $"You interacted with {item.Name}.";
+            
             return new MoveResult(
                 MoveResultType.ItemInteraction,
-                "You interacted with an item.",
+                message,
                 true);
         }
         
@@ -59,7 +63,7 @@ public class MovementService
         {
             return new MoveResult(
                 MoveResultType.BlockedByDoor,
-                "You cannot pass through this door.",
+                "The door is locked",
                 true);
         }
         
@@ -72,12 +76,40 @@ public class MovementService
         player.MoveTo(spawnPosition);
         
         connection.OnPlayerPassed(player, currentRoom);
+
+        MoveResult? itemResult = HandleItemInteraction(targetRoom, player);
+
+        if (itemResult != null)
+        {
+            return itemResult;
+        }
         
         return new MoveResult(
             MoveResultType.ChangedRoom,
             "You entered another room.",
             true
             );
+    }
+    
+    private MoveResult? HandleItemInteraction(Room room, Player player)
+    {
+        IItem? item = room.GetItemAt(player.Position);
+
+        if (item == null)
+        {
+            return null;
+        }
+
+        item.Interact(player, room);
+
+        string message = item.IsCollectable
+            ? $"You picked up {item.Name}."
+            : $"You interacted with {item.Name}.";
+
+        return new MoveResult(
+            MoveResultType.ItemInteraction,
+            message,
+            true);
     }
 
     private Position GetNextPosition(Position position, Direction direction)

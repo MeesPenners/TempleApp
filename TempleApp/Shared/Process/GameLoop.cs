@@ -1,5 +1,6 @@
 using TempleApp.Shared.Model;
 using TempleApp.Movement.Process;
+using TempleApp.Movement.Presentation;
 using TempleApp.Rendering.Process;
 namespace TempleApp.Shared.Process;
 
@@ -7,7 +8,7 @@ public class GameLoop
 {
     private readonly GameState _gameState;
     private readonly PlayerInputHandler _inputHandler;
-    private readonly MovemntService _movementService;
+    private readonly MovementService _movementService;
     private readonly RenderService _renderService;
 
     private bool _isRunning = true;
@@ -15,7 +16,7 @@ public class GameLoop
     public GameLoop(
         GameState gameState,
         PlayerInputHandler inputHandler,
-        MovemntService movementService,
+        MovementService movementService,
         RenderService renderService)
     {
         _gameState = gameState;
@@ -26,18 +27,14 @@ public class GameLoop
 
     public void Run()
     {
-        Render("Game started.", true);
+        string message = "Use arrow keys to move.";
 
         while (_isRunning)
         {
+            Render(message, true);
             Direction direction = _inputHandler.ReadDirection();
             MoveResult result = _movementService.TryMove(_gameState, direction);
-            GameUpdate update = CreateGameUpdate(result);
-
-            if (update.ShouldRender)
-            {
-                _renderService.NotifyAll(update);
-            }
+            message = result.Message;
 
             if (_gameState.IsWon())
             {
@@ -51,16 +48,6 @@ public class GameLoop
                 _isRunning = false;
             }
         }
-    }
-
-    private GameUpdate CreateGameUpdate(MoveResult result)
-    {
-        return new GameUpdate(
-            _gameState.CurrentRoom,
-            _gameState.Player,
-            result.Message,
-            result.ShouldRender
-        );
     }
     
     private void Render(string message, bool shouldRender)

@@ -1,5 +1,6 @@
 using TempleApp.LevelLoading.Data;
 using TempleApp.LevelLoading.Model;
+using TempleApp.Shared.Model;
 
 namespace TempleApp.LevelLoading.Process;
 
@@ -8,18 +9,33 @@ public sealed class LevelService(IReader reader, IParserStrategy parser)
     public IReader Reader { get; } = reader;
     public IParserStrategy Parser { get; } = parser;
 
-    public Level LoadLevel(string path)
+    public GameState LoadGameState(string path)
     {
-        var input = Reader.Read(path);
-        var data = Parser.Parse(input);
+        string input = Reader.Read(path);
+        TempleDto data = Parser.Parse(input);
+
+        if (data.Player == null)
+        {
+            throw new InvalidOperationException("Player data is missing in the level file.");
+        }
 
         // PrintDtos(data); // used for debugging
 
-        var builder = new TempleBuilder();
-        var director = new TempleDirector();
+        TempleBuilder builder = new TempleBuilder();
+        TempleDirector director = new TempleDirector();
 
         director.BuildTemple(data, builder);
-        return builder.Build();
+        Temple temple = builder.Build(data.Player.StartRoomId);
+
+        Player player = new Player(
+            data.Player.Lives,
+            data.Player.Position);
+
+        return new GameState(
+            temple,
+            player,
+            temple.StartRoom);
+
     }
     // used for debugging
     private static void PrintDtos(TempleDto data)

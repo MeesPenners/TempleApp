@@ -1,11 +1,16 @@
 using TempleApp.Shared.Model;
+using TempleApp.Shared.Process;
 namespace TempleApp.LevelLoading.Model;
 
 public interface ITempleBuilder
 {
-    void AddRoom(int id, int height, int width);
-    void AddItem(int roomId, Item item);
-    void AddConnection(int north, int east, int south, int west, IDoor door);
-    Level Build();
+    void AddRoom(int id, int width, int height);
+    void AddItem(int roomId, IItem item);
+    void AddConnection(
+        int fromRoomId, 
+        Direction direction, 
+        int targetRoomId, 
+        IDoor? door = null);
+    Temple Build(int startRoomId);
 }
 

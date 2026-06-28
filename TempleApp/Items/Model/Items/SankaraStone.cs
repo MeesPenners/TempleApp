@@ -5,11 +5,18 @@ namespace TempleApp.Items.Model.Items;
 public class SankaraStone : IItem
 {
     public required Position Position { get; init; }
+    
+   public Color? Color => TempleApp.Shared.Model.Color.Orange;
+    
+    public char Symbol => 'S';
+    
+    public string Name => "Sankara Stone";
 
-    public bool IsCollected { get; private set; }
+    public bool IsCollectable => true;
 
-    public void Collect()
+    public void Interact(Player player, Room room)
     {
-        IsCollected = true;
+        player.CollectStone();
+        room.RemoveItem(this);
     }
 }

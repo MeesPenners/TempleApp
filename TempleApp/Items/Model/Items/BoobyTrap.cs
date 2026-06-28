@@ -7,21 +7,30 @@ public class BoobyTrap : IItem
     public required Position Position { get; init; }
     public required int Damage { get; init; }
     public bool DisappearsAfterUse { get; init; }
+    
+    public Color? Color => null;
+    
+    public string Name => "Booby Trap";
+    
+    public bool IsCollectable => false;
+    
+    public char Symbol => DisappearsAfterUse ? '@' : 'O';
 
-    public bool IsActive { get; private set; } = true;
+    public bool _isActive = true;
 
-    public int Trigger()
+    public void Interact(Player player, Room room)
     {
-        if (!IsActive)
+        if (!_isActive)
         {
-            return 0;
+            return;
         }
-
+        
+        player.TakeDamage(Damage);
+        
         if (DisappearsAfterUse)
         {
-            IsActive = false;
+            _isActive = false;
+            room.RemoveItem(this);
         }
-
-        return Damage;
     }
 }

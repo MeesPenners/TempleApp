@@ -1,5 +1,5 @@
 ﻿using TempleApp.Items.Data;
-using TempleApp.Items.Model;
+using TempleApp.Shared.Model;
 using TempleApp.Items.Model.Items;
 
 namespace TempleApp.Items.Process;

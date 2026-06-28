@@ -5,5 +5,6 @@ public enum Color
     Red,
     Green,
     Blue,
-    Yellow
+    Yellow,
+    Orange
 }

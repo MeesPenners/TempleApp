@@ -6,11 +6,18 @@ public class Key : IItem
 {
     public required Position Position { get; init; }
     public required Color Color { get; init; }
+    
+    Color? IItem.Color => Color;
 
-    public bool IsPickedUp { get; private set; }
+    public char Symbol => 'K';
+    
+    public string Name => $"{Color} Key";
+    
+    public bool IsCollectable => true;
 
-    public void PickUp()
+    public void Interact(Player player, Room room)
     {
-        IsPickedUp = true;
+        player.AddKey(Color);
+        room.RemoveItem(this);
     }
 }

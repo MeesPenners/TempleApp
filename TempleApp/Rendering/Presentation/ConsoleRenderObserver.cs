@@ -1,9 +1,9 @@
-using TempleApp.Rendering.Presentation;
+using TempleApp.Rendering.Process;
 using TempleApp.Shared.Process;
 
 namespace TempleApp.Rendering.Presentation;
 
-public class ConsoleRenderObserver
+public class ConsoleRenderObserver : IGameObserver
 {
     private readonly ConsoleRenderer _consolerenderer;
 
