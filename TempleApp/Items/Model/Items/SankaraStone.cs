@@ -6,7 +6,7 @@ public class SankaraStone : IItem
 {
     public required Position Position { get; init; }
     
-   public Color? Color => TempleApp.Shared.Model.Color.Orange;
+   public Color? Color => TempleApp.Shared.Model.Color.Magenta;
     
     public char Symbol => 'S';
     

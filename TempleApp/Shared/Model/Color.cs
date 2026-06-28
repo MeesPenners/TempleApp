@@ -6,5 +6,5 @@ public enum Color
     Green,
     Blue,
     Yellow,
-    Orange
+    Magenta
 }
