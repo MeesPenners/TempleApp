@@ -17,6 +17,12 @@ public class PressurePlate : IItem
 
     public void Interact(Player player, Room room)
     {
-        IsActivated = !IsActivated;
+        if (IsActivated)
+        {
+            return;
+        }
+
+        IsActivated = true;
+        room.ToggleDoors();
     }
 }

@@ -74,7 +74,11 @@ public sealed class LevelService(IReader reader, IParserStrategy parser)
 
     private static string FormatConnection(ConnectionDto connection)
     {
-        return $"ConnectionDto(North={connection.North}, East={connection.East}, South={connection.South}, West={connection.West}, Door={(connection.Door is null ? "null" : FormatDoor(connection.Door))})";
+        string doors = connection.Doors.Count == 0
+            ? "[]"
+            : $"[{string.Join(", ", connection.Doors.Select(FormatDoor))}]";
+
+        return $"ConnectionDto(North={connection.North}, East={connection.East}, South={connection.South}, West={connection.West}, Doors={doors})";
     }
 
     private static string FormatPlayer(PlayerDto? player)
@@ -87,8 +91,8 @@ public sealed class LevelService(IReader reader, IParserStrategy parser)
         return $"PlayerDto(StartRoomId={player.StartRoomId}, Position={(player.Position)}, Lives={player.Lives})";
     }
 
-    private static string FormatDoor(Doors.Data.DoorDto door)
+    private static string FormatDoor(TempleApp.Doors.Data.DoorDto door)
     {
-        return $"DoorDto(Type={door.Type}, Color={door.Color})";
+        return $"DoorDto(Type={door.Type}, Color={door.Color ?? "null"}, NoOfStones={door.NoOfStones})";
     }
 }

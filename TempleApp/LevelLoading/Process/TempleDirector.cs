@@ -1,3 +1,4 @@
+using TempleApp.Doors.Process;
 using TempleApp.Items.Model.Items;
 using TempleApp.LevelLoading.Data;
 using TempleApp.LevelLoading.Model;
@@ -8,6 +9,8 @@ namespace TempleApp.LevelLoading.Process;
 
 public sealed class TempleDirector
 {
+    private readonly DoorFactory _doorFactory = new();
+    
     public void BuildTemple(TempleDto data, ITempleBuilder builder)
     {
         foreach (RoomDto room in data.Rooms)
@@ -27,18 +30,20 @@ public sealed class TempleDirector
         }
     }
 
-    private static void AddConnections(ITempleBuilder builder, ConnectionDto connection)
+    private void AddConnections(ITempleBuilder builder, ConnectionDto connection)
     {
+        IDoor? door = _doorFactory.Create(connection.Doors);
+        
         if (connection.North != 0 && connection.South != 0)
         {
-            builder.AddConnection(connection.South, Direction.North, connection.North);
-            builder.AddConnection(connection.North, Direction.South, connection.South);
+            builder.AddConnection(connection.South, Direction.North, connection.North, door);
+            builder.AddConnection(connection.North, Direction.South, connection.South, door);
         }
         
         if (connection.West != 0 && connection.East != 0)
         {
-            builder.AddConnection(connection.East, Direction.West, connection.West);
-            builder.AddConnection(connection.West, Direction.East, connection.East);
+            builder.AddConnection(connection.East, Direction.West, connection.West, door);
+            builder.AddConnection(connection.West, Direction.East, connection.East, door);
         }
     }
 
