@@ -15,6 +15,8 @@ namespace TempleApp;
 
 public class TempleProgram
 {
+    private const string LevelFileName = "TempleOfDoom.json";
+
     public IGameMaster? GameMaster { get; private set; }
 
     public void Start()
@@ -25,15 +27,7 @@ public class TempleProgram
             new FileReader(),
             new JsonParser());
         
-        string path = Path.GetFullPath(
-            Path.Combine(
-                AppContext.BaseDirectory,
-                "..", 
-                "..", 
-                "..", 
-                "..", 
-                "TempleOfDoom.json")
-            );
+        string path = ResolveLevelPath();
         
         GameState gameState = levelService.LoadGameState(path);
         
@@ -57,5 +51,25 @@ public class TempleProgram
             renderService);
 
         gameLoop.Run();
+    }
+
+    private static string ResolveLevelPath()
+    {
+        string[] candidatePaths =
+        [
+            Path.Combine(AppContext.BaseDirectory, LevelFileName),
+            Path.Combine(Directory.GetCurrentDirectory(), LevelFileName)
+        ];
+
+        string? path = candidatePaths.FirstOrDefault(File.Exists);
+
+        if (path != null)
+        {
+            return path;
+        }
+
+        throw new FileNotFoundException(
+            $"Could not find '{LevelFileName}'. Searched: {string.Join(", ", candidatePaths)}",
+            candidatePaths[0]);
     }
 }
