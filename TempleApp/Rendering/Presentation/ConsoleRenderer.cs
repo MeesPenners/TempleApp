@@ -1,9 +1,12 @@
 using TempleApp.Shared.Model;
 using TempleApp.Shared.Process;
+using TempleApp.Doors.Presentation;
 namespace TempleApp.Rendering.Presentation;
 
 public class ConsoleRenderer
 {
+
+    public readonly DoorRenderer _doorRenderer = new();
     public void Render(GameUpdate update)
     {
         Console.Clear();
@@ -25,6 +28,7 @@ public class ConsoleRenderer
             {
                 Position position = new Position(x, y);
                 IItem? item = room.GetItemAt(position);
+                Connection? connection = room.GetConnectionAtPosition(position);
 
                 if (player.Position.X == x && player.Position.Y == y)
                 {
@@ -33,6 +37,10 @@ public class ConsoleRenderer
                 else if (item != null)
                 {
                     DrawItem(item, x, room.Width);
+                }
+                else if (connection != null)
+                {
+                    DrawConnection(connection, player, room, x, room.Width);
                 }
                 else if (room.IsWall(position))
                 {
@@ -90,5 +98,32 @@ public class ConsoleRenderer
             Color.Magenta => ConsoleColor.Magenta,
             _ => ConsoleColor.White
         };
+    }
+    
+    private void DrawConnection(
+        Connection connection,
+        Player player,
+        Room room,
+        int x,
+        int roomWidth)
+    {
+        char symbol = _doorRenderer.GetSymbol(connection, player, room);
+
+        ConsoleColor originalColor = Console.ForegroundColor;
+
+        Color? doorColor = _doorRenderer.GetColor(connection);
+
+        if (doorColor.HasValue)
+        {
+            Console.ForegroundColor = ToConsoleColor(doorColor.Value);
+        }
+        else
+        {
+            Console.ForegroundColor = ConsoleColor.DarkYellow;
+        }
+
+        DrawCell(symbol, x, roomWidth);
+
+        Console.ForegroundColor = originalColor;
     }
 }

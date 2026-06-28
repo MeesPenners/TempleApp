@@ -84,20 +84,27 @@ public sealed class JsonParser : IParserStrategy
 
     private static ConnectionDto ParseConnection(JsonElement connection)
     {
-        DoorDto? door = null;
+        List<DoorDto> doorDtos = new();
 
-        if (connection.TryGetProperty("doors", out var doors) && doors.ValueKind == JsonValueKind.Array && doors.GetArrayLength() > 0)
+        if (connection.TryGetProperty("doors", out JsonElement doorsElement) &&
+            doorsElement.ValueKind == JsonValueKind.Array)
         {
-            var doorElement = doors[0];
-            var type = doorElement.TryGetProperty("type", out var typeElement) ? typeElement.GetString() ?? string.Empty : string.Empty;
-            var color = default(Color);
-
-            if (doorElement.TryGetProperty("color", out var colorElement) && Enum.TryParse(colorElement.GetString(), true, out Color parsedColor))
+            foreach (JsonElement doorElement in doorsElement.EnumerateArray())
             {
-                color = parsedColor;
-            }
+                string type = doorElement.TryGetProperty("type", out JsonElement typeElement)
+                    ? typeElement.GetString() ?? string.Empty
+                    : string.Empty;
 
-            door = new DoorDto(type, color);
+                string? color = doorElement.TryGetProperty("color", out JsonElement colorElement)
+                    ? colorElement.GetString()
+                    : null;
+
+                int noOfStones = doorElement.TryGetProperty("no_of_stones", out JsonElement stonesElement)
+                    ? stonesElement.GetInt32()
+                    : 0;
+
+                doorDtos.Add(new DoorDto(type, color, noOfStones));
+            }
         }
 
         return new ConnectionDto(
@@ -105,7 +112,7 @@ public sealed class JsonParser : IParserStrategy
             connection.TryGetProperty("EAST", out var east) ? east.GetInt32() : 0,
             connection.TryGetProperty("SOUTH", out var south) ? south.GetInt32() : 0,
             connection.TryGetProperty("WEST", out var west) ? west.GetInt32() : 0,
-            door);
+            doorDtos);
     }
 
     private static PlayerDto? ParsePlayer(JsonElement root)

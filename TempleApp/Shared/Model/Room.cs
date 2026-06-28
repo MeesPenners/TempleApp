@@ -28,6 +28,11 @@ public class Room
         _items.Remove(item);
     }
 
+    public int StonesRemaining()
+    {
+        return _items.Count(item => item.Symbol == 'S');
+    }
+
     public IItem? GetItemAt(Position position)
     {
         return _items.FirstOrDefault(item => item.Position.Equals(position));
@@ -41,6 +46,19 @@ public class Room
     public Connection? GetConnectionAt(Direction direction)
     {
         return _connections.FirstOrDefault(connection => connection.Direction == direction);
+    }
+
+    public void ToggleDoors()
+    {
+        foreach (Connection connection in _connections)
+        {
+            connection.Door?.Toggle();
+        }
+    }
+
+    public Connection? GetConnectionAtPosition(Position position)
+    {
+        return _connections.FirstOrDefault(connection => connection.Position.Equals(position));
     }
 
     public bool IsWall(Position position)
