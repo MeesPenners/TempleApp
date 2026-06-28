@@ -14,6 +14,11 @@ namespace TempleApp;
 
 public class TempleProgram
 {
+    /// <summary>
+    /// Exposes the prepared game-master API for future remote modules.
+    /// </summary>
+    public IGameMaster? GameMaster { get; private set; }
+
     public void Start()
     {
         LevelService levelService = new LevelService(
@@ -37,9 +42,13 @@ public class TempleProgram
         
         ConsoleRenderer consoleRenderer = new ConsoleRenderer();
         RenderService renderService = new RenderService();
+        IRemoteConnection remoteConnection = new NullRemoteConnection();
+        GameMasterService gameMasterService = new GameMasterService(gameState, renderService);
+        GameMaster = new GameMasterProxy(gameMasterService, remoteConnection);
         
         renderService.Subscribe(new ConsoleRenderObserver(consoleRenderer));
         renderService.Subscribe(new SpectatorObserver());
+        renderService.Subscribe(new RemoteSpectatorObserver(remoteConnection));
         
         GameLoop gameLoop = new GameLoop(
             gameState,
