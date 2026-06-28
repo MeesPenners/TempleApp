@@ -23,7 +23,7 @@ public class DoorRenderer
 
         if (door.SymbolType == DoorSymbolType.ClosingGate)
         {
-            return isOpen ? 'O' : GetNormalDoorSymbol(connection.Direction);
+            return isOpen ? ' ' : '\u2229';
         }
 
         return isOpen ? ' ' : GetNormalDoorSymbol(connection.Direction);

@@ -1,3 +1,4 @@
+using System.Text;
 using TempleApp.Items.Model;
 using TempleApp.Items.Model.Items;
 using TempleApp.Items.Presentation;
@@ -14,13 +15,12 @@ namespace TempleApp;
 
 public class TempleProgram
 {
-    /// <summary>
-    /// Exposes the prepared game-master API for future remote modules.
-    /// </summary>
     public IGameMaster? GameMaster { get; private set; }
 
     public void Start()
     {
+        Console.OutputEncoding = Encoding.UTF8;
+        
         LevelService levelService = new LevelService(
             new FileReader(),
             new JsonParser());
