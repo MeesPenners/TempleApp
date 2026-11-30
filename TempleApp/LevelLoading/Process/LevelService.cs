@@ -6,8 +6,8 @@ namespace TempleApp.LevelLoading.Process;
 
 public sealed class LevelService(IReader reader, IParserStrategy parser)
 {
-    public IReader Reader { get; } = reader;
-    public IParserStrategy Parser { get; } = parser;
+    private IReader Reader { get; } = reader;
+    private IParserStrategy Parser { get; } = parser;
 
     public GameState LoadGameState(string path)
     {
@@ -19,7 +19,7 @@ public sealed class LevelService(IReader reader, IParserStrategy parser)
             throw new InvalidOperationException("Player data is missing in the level file.");
         }
 
-        // PrintDtos(data); // used for debugging
+        PrintDtos(data); // used for debugging
 
         TempleBuilder builder = new TempleBuilder();
         TempleDirector director = new TempleDirector();
@@ -88,7 +88,7 @@ public sealed class LevelService(IReader reader, IParserStrategy parser)
             return "null";
         }
 
-        return $"PlayerDto(StartRoomId={player.StartRoomId}, Position={(player.Position)}, Lives={player.Lives})";
+        return $"PlayerDto(StartRoomId={player.StartRoomId}, Position=X:{player.StartX}Y:{player.StartY}, Lives={player.Lives})";
     }
 
     private static string FormatDoor(TempleApp.Doors.Data.DoorDto door)
